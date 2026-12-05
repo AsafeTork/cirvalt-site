@@ -1,0 +1,78 @@
+{
+  "revision": "R44",
+  "qr_url": null,
+  "items": [
+    {
+      "id": "V1",
+      "name": "Marca original CIRVALT",
+      "w": 260,
+      "h": 44,
+      "center": [
+        335.0,
+        -0.52,
+        551.0
+      ],
+      "plane": "front"
+    },
+    {
+      "id": "V4",
+      "name": "Identidade do modelo ONE / P01",
+      "w": 115,
+      "h": 44,
+      "center": [
+        527.5,
+        -0.52,
+        551.0
+      ],
+      "plane": "front"
+    },
+    {
+      "id": "V2",
+      "name": "Acesso QR P01",
+      "w": 105,
+      "h": 120,
+      "center": [
+        77.5,
+        -0.52,
+        432.0
+      ],
+      "plane": "front"
+    },
+    {
+      "id": "V3",
+      "name": "Identificação descarte comum",
+      "w": 260,
+      "h": 24,
+      "center": [
+        300,
+        -0.52,
+        140
+      ],
+      "plane": "front"
+    },
+    {
+      "id": "V5",
+      "name": "Instruções de operação",
+      "w": 130,
+      "h": 142,
+      "center": [
+        530.0,
+        -0.52,
+        417.0
+      ],
+      "plane": "front"
+    },
+    {
+      "id": "V6",
+      "name": "Guia da bandeja",
+      "w": 62,
+      "h": 200,
+      "center": [
+        300.0,
+        250.0,
+        340.15
+      ],
+      "plane": "top"
+    }
+  ]
+}
