@@ -1,7 +1,7 @@
 # CIRVALT Atomic Identity
 
-**Versão:** 1.0 · **Aplicação:** toda interface, página, mockup e peça digital CIRVALT.  
-**Estado:** padrão de trabalho do projeto; não representa aprovação jurídica ou registro da marca.  
+**Versão:** 1.0 · **Aplicação:** toda interface, página, mockup e peça digital CIRVALT.
+**Estado:** padrão de trabalho do projeto; não representa aprovação jurídica ou registro da marca.
 **Fonte visual corporativa:** [guia de identidade](../GUIA.md). **Tokens executáveis:** [tokens.css](tokens.css).
 
 ## Tese visual
