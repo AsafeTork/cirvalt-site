@@ -2,6 +2,6 @@
 
 Site institucional: https://asafetork.github.io/cirvalt-site/
 
-Publicação estática gratuita do site corporativo CIRVALT e da iniciativa acadêmica CIRVALT ONE P01. O P01 está em `/p01/` dentro do mesmo site; não há backend, cadastro ou coleta de dados conectado.
+Publicação estática do site corporativo CIRVALT. A página independente do projeto acadêmico ONE P01 em `/p01/` foi retirada; a apresentação do produto continua integrada ao conteúdo corporativo.
 
-O conteúdo foi separado do repositório corporativo privado para permitir publicação pelo GitHub Pages. O material publicado está restrito ao site e seus arquivos estáticos.
+O site é estático, sem backend, cadastro ou coleta de dados. O repositório público contém somente os arquivos publicados.
