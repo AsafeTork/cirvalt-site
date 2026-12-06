@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /perfil/
+Disallow: /CIRVALT_P01_Visualizador_R44.html
+Disallow: /CIRVALT_P01_Visualizador_R45.html
+Sitemap: https://asafetork.github.io/cirvalt-site/sitemap.xml
