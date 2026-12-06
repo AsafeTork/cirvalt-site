@@ -1,0 +1,84 @@
+/* Shell canônico das páginas de participação P01: manter igual entre rotas. */
+.cv-shell {
+  width: min(86rem, calc(100% - 2 * clamp(20px, 5vw, 64px)));
+  margin-inline: auto;
+}
+
+.cv-header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.cv-brand img {
+  display: block;
+  width: 175px;
+  height: auto;
+}
+
+.cv-header-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--cv-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.cv-header-link:hover {
+  color: var(--cv-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 17px;
+  border-top: 1px solid var(--cv-border);
+  color: var(--cv-muted);
+  font-size: 13px;
+}
+
+.cv-footer a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.cv-shell :focus-visible {
+  outline: var(--cv-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .cv-header {
+    min-height: 68px;
+  }
+
+  .cv-brand img {
+    width: 158px;
+  }
+
+  .cv-header-link {
+    font-size: 13px;
+  }
+
+  .cv-footer {
+    align-items: flex-start;
+    font-size: 12px;
+  }
+}

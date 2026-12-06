@@ -25,6 +25,9 @@ CIRVALT comunica **capacidade coordenada**: quatro capacidades distintas tornam-
 13. **Acessibilidade:** WCAG 2.2 AA como piso: contraste 4.5:1 para texto normal e 3:1 para texto grande/elementos essenciais; ordem semântica, nomes acessíveis, foco, zoom e redução de movimento. Dados, controles e mensagens devem continuar claros sem cor ou animação.
 14. **Estados completos:** definir vazio, erro, carregamento, sucesso, desabilitado e foco quando pertinentes. Explicar o que ocorreu e a próxima ação; sem botões sem consequência.
 15. **Evidência e craft:** validar o renderizado em larguras reais, não só o CSS. Revisão deve apontar o problema, sua posição, seu efeito e a correção aplicada. Não chamar de pronto se houver overflow, texto ilegível, promessa não comprovada ou interação que falha.
+16. **Texto enxuto:** cada informação aparece uma vez no contexto em que ajuda. Remover slogans em telas de tarefa, explicações repetidas, frases que só ocupam espaço e rótulos que repetem o título. O texto deve esclarecer tarefa, estado ou próxima ação; preferir palavras concretas e curtas. Não reduzir a fonte para acomodar excesso de conteúdo.
+17. **Posicionamento sem colisões:** cada elemento precisa de espaço próprio e alinhamento coerente com sua função. Texto, controles e elementos gráficos não podem se sobrepor, encostar ou competir por espaço por acidente em nenhuma largura ou altura suportada. Sobreposição só é permitida quando intencional, legível e validada no renderizado; prever quebra, redimensionamento ou reorganização responsiva.
+18. **Layouts recorrentes:** cabeçalho, navegação, rodapé e demais estruturas reaproveitadas usam o mesmo componente e a mesma folha de estilo canônica em todas as páginas. Dimensões, espaçamento, ordem, tipografia e estados interativos permanecem iguais. Uma variação precisa de motivo funcional documentado e regressão própria.
 
 ## Padrão de aplicação
 
@@ -35,7 +38,7 @@ CIRVALT comunica **capacidade coordenada**: quatro capacidades distintas tornam-
 
 ## Gate de revisão antes de replicar
 
-Para cada nova tela: (a) declarar tarefa e estado principal; (b) usar tokens e sprite compartilhados; (c) revisar hierarquia, alinhamento, densidade e mensagem; (d) percorrer teclado e foco; (e) conferir desktop, tablet e 320–390 px; (f) usar roda, trackpad e toque nos contêineres interativos; (g) confirmar estados/redução de movimento; (h) comparar com este padrão e registrar exceções justificadas. Uma exceção visual precisa servir ao conteúdo e não criar uma segunda identidade.
+Para cada nova tela: (a) declarar tarefa e estado principal; (b) usar tokens, sprite e layouts recorrentes compartilhados; (c) revisar hierarquia, alinhamento, densidade e repetição de texto; (d) percorrer teclado e foco; (e) conferir desktop, tablet e 320–390 px; (f) usar roda, trackpad e toque nos contêineres interativos; (g) confirmar estados/redução de movimento; (h) comparar com este padrão e registrar exceções justificadas. Regressões verificam conteúdo enxuto e consistência do shell entre rotas. Uma exceção visual precisa servir ao conteúdo e não criar uma segunda identidade.
 
 ## Skills que informaram este padrão
 

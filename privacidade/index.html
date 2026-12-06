@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <title>Privacidade · CIRVALT ONE P01</title>
+  <link rel="stylesheet" href="../assets/brand/cirvalt-atomic/tokens.css">
+  <link rel="stylesheet" href="../assets/brand/cirvalt-atomic/p01-shell.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-width:320px;min-height:100vh;display:flex;flex-direction:column;background:var(--cv-paper);color:var(--cv-ink);font:17px/1.6 var(--cv-font-body)}
+    main{width:min(720px,calc(100% - 2 * clamp(20px,5vw,64px)));margin:auto;padding-block:clamp(48px,8vh,80px)}
+    .kicker{margin:0 0 12px;color:#8b692f;font:700 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+    h1{margin:0 0 28px;font:500 clamp(40px,7vw,64px)/1 var(--cv-font-display);text-wrap:balance}
+    h2{margin:34px 0 7px;font:500 27px/1.2 var(--cv-font-display)}
+    p{margin:8px 0;color:var(--cv-muted)}
+    .status{padding:14px 17px;border-left:2px solid var(--cv-gold);background:#e9e6dd;color:var(--cv-ink)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="cv-shell cv-header"><a class="cv-brand" href="../" aria-label="CIRVALT"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"></a><a class="cv-header-link" href="../participar/">Participar</a></header>
+  <main>
+    <p class="kicker">CIRVALT ONE · P01</p>
+    <h1>Privacidade</h1>
+    <p class="status"><strong>Instância local de desenvolvimento.</strong> Os dados de conta são gravados no PostgreSQL local. O cadastro não está aberto ao público.</p>
+    <h2>Dados da conta</h2>
+    <p>O e-mail é privado e cifrado no banco. A senha é armazenada como hash Argon2id. O nome público só aparece no ranking se a pessoa optar por participar.</p>
+    <h2>Ranking</h2>
+    <p>A participação pode ser alterada no perfil. O ranking mostra nome, pontos e contribuições validadas. E-mail e credenciais não são publicados.</p>
+    <h2>Estado do P01</h2>
+    <p>Verificação e recuperação de e-mail, foto de perfil, pesagem validada e sincronização com a estação ainda não estão disponíveis. Por isso, não há pontos reais.</p>
+    <h2>Antes do piloto público</h2>
+    <p>Definir controlador, finalidades e bases legais, retenção, canal para solicitações de privacidade e procedimento para menores. Esta instância não deve receber dados de participantes.</p>
+  </main>
+  <footer class="cv-shell cv-footer"><span>CIRVALT ONE · PROJETO ACADÊMICO P01</span><a href="../participar/">Voltar à participação</a></footer>
+</body>
+</html>
