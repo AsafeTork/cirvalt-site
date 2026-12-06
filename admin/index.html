@@ -4,34 +4,34 @@
   <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102746">
-  <meta name="description" content="Painel local de operação e diagnóstico CIRVALT ONE P01.">
+  <meta name="description" content="Painel de operação e diagnóstico CIRVALT ONE P01.">
   <title>Painel · CIRVALT ONE P01</title>
   <link rel="stylesheet" href="../assets/brand/cirvalt-atomic/tokens.css">
-  <link rel="stylesheet" href="../assets/brand/cirvalt-atomic/p01-shell.css">
+  <style>@view-transition{navigation:auto}</style><link rel="stylesheet" href="../assets/brand/cirvalt-atomic/p01-shell.css">
   <link rel="stylesheet" href="panel.css">
   <script src="panel.js" defer></script>
 </head>
 <body>
-  <header class="top"><div class="cv-shell cv-header"><a class="cv-brand" href="../p01/" aria-label="CIRVALT ONE"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"><span class="cv-project-tag">· P01 · PROJETO ACADÊMICO</span></a><div class="header-actions"><span class="local-mark">Painel local</span><button class="logout" id="admin-logout" type="button" hidden>Sair</button></div></div><a class="local-project-link" href="../CIRVALT_P01_Visualizador_R47.html">Modelo P01</a></header>
+  <header class="top"><div class="cv-shell cv-header"><a class="cv-brand" href="../p01/" aria-label="CIRVALT ONE"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"><span class="cv-project-tag">· P01 · PROJETO ACADÊMICO</span></a><div class="header-actions"><span class="local-mark">Painel administrativo</span><button class="logout" id="admin-logout" type="button" hidden>Sair</button></div></div><a class="local-project-link" href="../CIRVALT_P01_Visualizador_R47.html">Modelo P01</a></header>
   <main class="admin-gate" id="admin-gate" aria-labelledby="login-title">
     <div class="gate-mark" aria-hidden="true">C</div>
     <p class="eyebrow">OPERAÇÃO · ACESSO RESTRITO</p>
     <h1 id="login-title">Acesso administrativo</h1>
     <p class="gate-copy">Entre com uma conta autorizada para operar a plataforma e a estação.</p>
     <form id="admin-login" class="login-form">
-      <label for="admin-email">E-mail</label><input id="admin-email" name="email" type="email" autocomplete="username" required maxlength="254">
-      <label for="admin-password">Senha</label><input id="admin-password" name="password" type="password" autocomplete="current-password" required maxlength="128">
-      <button class="primary-action" type="submit" id="admin-submit">Entrar no painel</button>
+      <label for="admin-email">E-mail</label><input id="admin-email" name="email" type="email" autocomplete="username" required maxlength="254" disabled>
+      <label for="admin-password">Senha</label><input id="admin-password" name="password" type="password" autocomplete="current-password" required maxlength="128" disabled>
+      <button class="primary-action" type="submit" id="admin-submit" disabled>Entrar no painel</button>
       <p class="login-feedback" id="login-feedback" role="status" aria-live="polite">Verificando a plataforma…</p>
     </form>
-    <button class="setup-call" id="admin-setup-open" type="button" hidden>Primeiro acesso? Criar administrador local</button>
+    <button class="setup-call" id="admin-setup-open" type="button" hidden>Primeiro acesso? Criar administrador</button>
     <form id="admin-setup" class="login-form setup-form" hidden>
-      <div class="setup-heading"><strong>Configurar primeiro acesso</strong><span>Disponível somente neste notebook e apenas uma vez.</span></div>
+      <div class="setup-heading"><strong>Configurar primeiro acesso</strong><span>Disponível apenas na primeira configuração do servidor.</span></div>
       <label for="setup-name">Nome</label><input id="setup-name" name="display_name" autocomplete="name" required maxlength="50">
       <label for="setup-email">E-mail</label><input id="setup-email" name="email" type="email" autocomplete="email" required maxlength="254">
       <label for="setup-password">Senha</label><input id="setup-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
       <label for="setup-password-confirm">Confirmar senha</label><input id="setup-password-confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
-      <label class="privacy-check"><input id="setup-privacy" type="checkbox" required><span>Li o <a href="../privacidade/">aviso de privacidade</a> e aceito o uso local destes dados para a conta administrativa.</span></label>
+      <label class="privacy-check"><input id="setup-privacy" type="checkbox" required><span>Li o <a href="../privacidade/">aviso de privacidade</a> e aceito o uso destes dados para a conta administrativa.</span></label>
       <button class="primary-action" type="submit" id="setup-submit">Criar administrador</button>
       <button class="setup-cancel" id="admin-setup-cancel" type="button">Voltar ao login</button>
       <p class="login-feedback" id="setup-feedback" role="status" aria-live="polite"></p>

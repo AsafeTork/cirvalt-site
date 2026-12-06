@@ -8,11 +8,17 @@
   const loginFeedback = $('#login-feedback');
   function showLogin(message, tone = 'neutral') {
     gate.hidden = false; frame.hidden = true; $('#admin-logout').hidden = true;
+    $('#admin-email').disabled = false; $('#admin-password').disabled = false; $('#admin-submit').disabled = false;
     loginFeedback.textContent = message;
     loginFeedback.classList.toggle('error', tone === 'error');
     loginFeedback.classList.toggle('unavailable', tone === 'unavailable');
     if (state.timer) clearInterval(state.timer);
     state.timer = null;
+  }
+  function showUnavailable(message) {
+    showLogin(message, 'unavailable');
+    $('#admin-email').disabled = true; $('#admin-password').disabled = true; $('#admin-submit').disabled = true;
+    $('#admin-setup-open').hidden = true;
   }
   function showPanel() {
     gate.hidden = true; frame.hidden = false; $('#admin-logout').hidden = false;
@@ -47,7 +53,7 @@
   async function bootstrapAdmin() {
     try {
       const csrf = await fetch('/v1/csrf', {cache:'no-store'});
-      if (!csrf.ok) throw new Error('Plataforma indisponível neste endereço. Abra o painel pelo servidor local do P01.');
+      if (!csrf.ok) throw new Error('Painel indisponível: o serviço administrativo não está conectado a esta publicação.');
       csrfToken = (await csrf.json()).csrf_token || '';
       const session = await fetch('/v1/admin/session', {cache:'no-store'});
       if (session.ok) {
@@ -61,7 +67,7 @@
         const status = await fetch('/v1/admin/bootstrap-status', {cache:'no-store'});
         if (status.ok) $('#admin-setup-open').hidden = !(await status.json()).available;
       }
-    } catch (error) { showLogin(error.message || 'Plataforma indisponível neste endereço.', 'unavailable'); }
+    } catch (error) { showUnavailable(error.message || 'Painel administrativo indisponível nesta publicação.'); }
   }
   $('#admin-setup-open').addEventListener('click', () => {
     $('#admin-login').hidden = true; $('#admin-setup-open').hidden = true;
@@ -77,7 +83,7 @@
     if ($('#setup-password').value !== $('#setup-password-confirm').value) {
       feedback.textContent = 'As senhas não coincidem.'; feedback.classList.add('error'); return;
     }
-    button.disabled = true; button.textContent = 'Configurando…'; feedback.textContent = 'Criando o acesso local…'; feedback.classList.remove('error');
+    button.disabled = true; button.textContent = 'Configurando…'; feedback.textContent = 'Criando o acesso…'; feedback.classList.remove('error');
     try {
       const form = new FormData(event.currentTarget);
       await api('/v1/admin/bootstrap', {method:'POST', body:JSON.stringify({
@@ -89,7 +95,7 @@
       showPanel(); await refreshAll(); state.timer = setInterval(refreshStation, 5000);
     } catch (error) {
       const messages = {
-        admin_setup_localhost_only: 'Abra localhost neste notebook para configurar o primeiro administrador.',
+        admin_setup_localhost_only: 'A configuração inicial não está disponível nesta origem.',
         admin_setup_closed: 'A configuração inicial já foi concluída. Entre com a conta autorizada.',
         privacy_notice_required: 'Confirme o aviso de privacidade para continuar.',
         account_unavailable: 'Este e-mail já possui uma conta. Entre pelo login administrativo.',
