@@ -47,9 +47,6 @@
     .service-status{margin:0 0 18px;color:var(--cv-muted);font-size:14px}
     .service-status[data-kind="error"]{padding:12px 14px;border-left:2px solid var(--cv-danger);background:#f8eeeb;color:#563f3a}
     .service-status[data-kind="offline"]{display:inline-flex;margin:0;padding:8px 12px;border-left:2px solid var(--cv-gold);background:#f2eee4;color:#51482e}
-    .availability-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
-    .retry{min-height:44px;padding:0 18px;border:1px solid var(--cv-ink);border-radius:var(--cv-radius-control);background:var(--cv-ink);color:var(--cv-white);font-weight:700;cursor:pointer}
-    .retry:hover{background:var(--cv-ink-raised)}.retry:disabled{opacity:.6;cursor:wait}
     .layout.is-unavailable{grid-template-columns:minmax(0,640px);justify-content:center}
     .layout.is-unavailable .form-panel{min-height:0;padding:clamp(28px,5vw,54px)}
     @media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:12px}.form-panel{padding:24px}.rank{padding:22px}}
@@ -58,15 +55,14 @@
   </style>
 </head>
 <body>
-  <header class="cv-shell cv-header"><a class="cv-brand" href="../" aria-label="CIRVALT"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"></a><a class="cv-header-link" href="../#p01">Conhecer o P01</a></header>
+  <header class="cv-shell cv-header"><a class="cv-brand" href="../" aria-label="CIRVALT ONE"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"><span class="cv-project-tag">· P01 · PROJETO ACADÊMICO</span></a><a class="cv-header-link" href="../#p01">Conhecer o P01</a></header>
   <main class="wrap">
-    <div class="intro"><p class="eyebrow">CIRVALT ONE · P01 · PROJETO ACADÊMICO</p><h1>Participar</h1></div>
+    <div class="intro"><h1>Participar</h1></div>
     <div class="layout">
       <section class="panel form-panel" aria-label="Participação P01">
         <div class="auth-view" id="auth-view">
           <h2 id="form-title">Acesso à conta</h2>
           <p class="service-status" id="service-status" role="status" aria-live="polite">Conectando…</p>
-          <div class="availability-actions" id="availability-actions" hidden><button class="retry" id="retry-access" type="button">Participar</button><a href="../#p01">Sobre o projeto P01</a></div>
           <div id="auth-controls" hidden>
           <div class="tabs" role="tablist" aria-label="Acesso à conta"><button class="tab" type="button" role="tab" aria-selected="true" id="tab-signup" disabled>Criar conta</button><button class="tab" type="button" role="tab" aria-selected="false" id="tab-login" disabled>Entrar</button></div>
           <form id="auth-form" method="post" novalidate>
@@ -94,7 +90,7 @@
       <aside class="panel rank" id="ranking-panel" aria-labelledby="ranking-title"><h2 id="ranking-title">Ranking</h2><p class="rank-caption">Pontos confirmados pela estação.</p><div class="rank-head" aria-hidden="true"><span>Pos.</span><span>Participante</span><span>Pontos</span></div><ol class="rank-list" id="ranking-list"></ol><div class="rank-empty" id="ranking-empty">Sem pontos</div></aside>
     </div>
   </main>
-  <footer class="cv-shell cv-footer"><span>CIRVALT ONE · PROJETO ACADÊMICO P01</span><a href="../privacidade/">Privacidade</a></footer>
+  <footer class="cv-shell cv-footer"><span>CIRVALT ONE</span><a href="../privacidade/">Privacidade</a></footer>
   <script>
     const authView=document.querySelector('#auth-view'),authControls=document.querySelector('#auth-controls'),accountView=document.querySelector('#account-view');
     const authForm=document.querySelector('#auth-form'),codeForm=document.querySelector('#code-form');
@@ -123,8 +119,7 @@
     document.querySelector('#access-code').addEventListener('input',event=>{event.target.value=formatCode(event.target.value);claimRequestId=null});
     codeForm.addEventListener('submit',async event=>{event.preventDefault();if(!codeForm.reportValidity())return;claimRequestId=claimRequestId||crypto.randomUUID();claimButton.disabled=true;claimButton.textContent='Validando…';codeMessage.removeAttribute('data-kind');try{const data=await api('/v1/participation/claim',{method:'POST',body:JSON.stringify({code:document.querySelector('#access-code').value,request_id:claimRequestId})});setMessage(codeMessage,'success','Código validado. A estação reservou seu ciclo. Siga as instruções no local.');document.querySelector('#access-code').disabled=true;claimButton.textContent='Participação iniciada';claimRequestId=null}catch(error){const messages={code_unavailable:'Código inválido, expirado ou já utilizado.',station_has_active_session:'A estação já está atendendo outro ciclo. Aguarde a liberação.',station_unavailable:'Não foi possível alcançar a estação nesta rede.'};setMessage(codeMessage,'error',messages[error.message]||'Não foi possível validar o código. Tente novamente.');claimButton.textContent='Tentar novamente'}finally{claimButton.disabled=false}});
     async function loadRanking(){try{const response=await fetch(apiUrl('/v1/ranking'),{cache:'no-store'});if(!response.ok)throw new Error();const data=await response.json();const list=document.querySelector('#ranking-list'),empty=document.querySelector('#ranking-empty');list.replaceChildren();if(!data.entries?.length){empty.hidden=false;return}empty.hidden=true;data.entries.forEach((entry,index)=>{const item=document.createElement('li');item.className='rank-row';const pos=document.createElement('span');pos.textContent=String(index+1).padStart(2,'0');const name=document.createElement('a');name.href=`../perfil/?id=${encodeURIComponent(entry.public_id)}`;name.textContent=entry.display_name;const points=document.createElement('span');points.textContent=String(entry.points);item.append(pos,name,points);list.append(item)})}catch{document.querySelector('#ranking-panel').hidden=true;document.querySelector('.layout').classList.add('is-unavailable')}}
-    async function start(){const retry=document.querySelector('#retry-access'),availability=document.querySelector('#availability-actions');if(retry.disabled)return;retry.disabled=true;retry.textContent='Verificando…';try{await csrf();let account=null;try{account=(await api('/v1/me',{method:'GET'})).account}catch(error){if(error.status!==401)throw error}serviceStatus.textContent='Conectado';serviceStatus.dataset.kind='';availability.hidden=true;authControls.hidden=false;setFormEnabled(true);document.querySelector('.layout').classList.remove('is-unavailable');document.querySelector('#ranking-panel').hidden=false;if(account)showAccount(account)}catch(error){authControls.hidden=true;setFormEnabled(false);serviceStatus.textContent='Acesso indisponível';serviceStatus.dataset.kind='offline';availability.hidden=false;document.querySelector('.layout').classList.add('is-unavailable')}finally{retry.disabled=false;retry.textContent='Participar'}await loadRanking()}
-    document.querySelector('#retry-access').addEventListener('click',start);
+    async function start(){try{await csrf();let account=null;try{account=(await api('/v1/me',{method:'GET'})).account}catch(error){if(error.status!==401)throw error}serviceStatus.textContent='Conectado';serviceStatus.dataset.kind='';authControls.hidden=false;setFormEnabled(true);document.querySelector('.layout').classList.remove('is-unavailable');document.querySelector('#ranking-panel').hidden=false;if(account)showAccount(account)}catch(error){authControls.hidden=true;setFormEnabled(false);serviceStatus.textContent='Acesso indisponível';serviceStatus.dataset.kind='offline';document.querySelector('.layout').classList.add('is-unavailable')}await loadRanking()}
     start();
   </script>
 </body>

@@ -17,13 +17,23 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
+  gap: 10px;
   flex: 0 0 auto;
+  text-decoration: none;
 }
 
 .cv-brand img {
   display: block;
   width: 175px;
   height: auto;
+}
+
+.cv-project-tag {
+  max-width: 205px;
+  color: #8b692f;
+  font: 700 10px/1.25 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
 
 .cv-header-link {
@@ -70,15 +80,43 @@
   }
 
   .cv-brand img {
-    width: 158px;
+    width: 136px;
+  }
+
+  .cv-project-tag {
+    max-width: 132px;
+    font-size: 9px;
+    letter-spacing: .07em;
   }
 
   .cv-header-link {
     font-size: 13px;
   }
 
+  .cv-header {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 6px;
+  }
+
+  .cv-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .cv-header-link {
+    min-height: 32px;
+    margin-left: auto;
+  }
+
   .cv-footer {
     align-items: flex-start;
     font-size: 12px;
+  }
+}
+
+@media (max-width: 460px) {
+  .cv-brand {
+    flex-basis: 100%;
   }
 }

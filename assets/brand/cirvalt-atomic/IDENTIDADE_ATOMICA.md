@@ -28,17 +28,19 @@ CIRVALT comunica **capacidade coordenada**: quatro capacidades distintas tornam-
 16. **Texto enxuto:** cada informação aparece uma vez no contexto em que ajuda. Remover slogans em telas de tarefa, explicações repetidas, frases que só ocupam espaço e rótulos que repetem o título. O texto deve esclarecer tarefa, estado ou próxima ação; preferir palavras concretas e curtas. Não reduzir a fonte para acomodar excesso de conteúdo.
 17. **Posicionamento sem colisões:** cada elemento precisa de espaço próprio e alinhamento coerente com sua função. Texto, controles e elementos gráficos não podem se sobrepor, encostar ou competir por espaço por acidente em nenhuma largura ou altura suportada. Sobreposição só é permitida quando intencional, legível e validada no renderizado; prever quebra, redimensionamento ou reorganização responsiva.
 18. **Layouts recorrentes:** cabeçalho, navegação, rodapé e demais estruturas reaproveitadas usam o mesmo componente e a mesma folha de estilo canônica em todas as páginas. Dimensões, espaçamento, ordem, tipografia e estados interativos permanecem iguais. Uma variação precisa de motivo funcional documentado e regressão própria.
+19. **Assinatura das páginas P01:** nas páginas do projeto, posicionar `· P01 · PROJETO ACADÊMICO` imediatamente após CIRVALT ONE no canto superior esquerdo. Usar o mesmo texto, pontuação e estilo em participação, perfil, privacidade, visualizadores e interfaces da estação; adaptar somente o contraste necessário ao fundo. O selo aparece uma única vez por página e não se repete em títulos, conteúdo ou rodapé. A página institucional da corporação mantém sua própria identidade CIRVALT.
+20. **Ações com consequência:** publicar somente botões e links que levem a uma ação possível e verificável naquele estado. Quando cadastro, ranking ou conexão estiverem indisponíveis, informar o estado e ocultar controles que não possam completar ou tentar uma ação real. Não usar botões decorativos, links para a própria seção nem ações sem resposta.
 
 ## Padrão de aplicação
 
 - **Institucional:** narrativa editorial com prova e contexto; sem linguagem de SaaS genérico ou slogans que poderiam pertencer a qualquer empresa.
 - **Aplicações:** shell persistente e estável, navegação previsível, conteúdo orientado a tarefa, configurações por categorias quando houver várias preferências.
 - **Mockups:** interfaces plausíveis e legíveis em contexto; conteúdo demonstrativo identificado; não usar moldura como substituto de UX.
-- **P01:** preservar engenharia, dimensões e comportamento de construção. Identidade melhora apresentação e controles sem alterar geometria, fabricação ou classificação de evidência.
+- **P01:** preservar engenharia, dimensões e comportamento de construção. Todas as interfaces do projeto compartilham o selo de cabeçalho definido na regra 19. Identidade melhora apresentação e controles sem alterar geometria, fabricação ou classificação de evidência.
 
 ## Gate de revisão antes de replicar
 
-Para cada nova tela: (a) declarar tarefa e estado principal; (b) usar tokens, sprite e layouts recorrentes compartilhados; (c) revisar hierarquia, alinhamento, densidade e repetição de texto; (d) percorrer teclado e foco; (e) conferir desktop, tablet e 320–390 px; (f) usar roda, trackpad e toque nos contêineres interativos; (g) confirmar estados/redução de movimento; (h) comparar com este padrão e registrar exceções justificadas. Regressões verificam conteúdo enxuto e consistência do shell entre rotas. Uma exceção visual precisa servir ao conteúdo e não criar uma segunda identidade.
+Para cada nova tela: (a) declarar tarefa e estado principal; (b) usar tokens, sprite e layouts recorrentes compartilhados; (c) revisar hierarquia, alinhamento, densidade e repetição de texto; (d) confirmar que o selo P01 aparece uma única vez no cabeçalho, em todas as páginas do projeto; (e) percorrer teclado e foco; (f) conferir desktop, tablet e 320–390 px; (g) usar roda, trackpad e toque nos contêineres interativos; (h) confirmar estados/redução de movimento; (i) comparar com este padrão e registrar exceções justificadas. Regressões verificam conteúdo enxuto, ações que funcionam no estado exibido e consistência do shell entre rotas. Uma exceção visual precisa servir ao conteúdo e não criar uma segunda identidade.
 
 ## Skills que informaram este padrão
 
