@@ -64,4 +64,12 @@ svg.ui-icon{display:inline-block;width:1.05em;height:1.05em;flex:none;overflow:v
 
 /* Wayfinding: local service navigation stays distinct from corporate routes. */
 .global-nav{display:grid;gap:.15rem;margin-top:1.1rem;padding-top:.75rem;border-top:1px solid #ffffff25}.global-nav a{min-height:2.25rem;display:flex;align-items:center;padding:.4rem .65rem;color:#c2ceda;text-decoration:none;font-size:.68rem;transition:color 160ms,background 160ms}.global-nav a:hover,.global-nav a:focus-visible{color:#fff;background:#ffffff10}.global-nav a:focus-visible{outline:2px solid #d9b66f;outline-offset:2px}
+
+/* Leitura: metadados continuam discretos, sem cair abaixo de 10 px. */
+.top-context,.side-heading,.eyebrow,.section-overline,.section-count i,.service-tag,.visual-index,.art-overline,.art-coordinate,.art-caption,.action-head,.mock-pill,.action-foot,.concept-flag{font-size:max(.64rem,10px)}
+.service-copy small{font-size:max(.76rem,12px)}
+.screen-foot{font-size:max(.61rem,10px)}
+@media(max-width:760px){.service-tag{font-size:max(.61rem,10px)}.screen-foot{font-size:max(.59rem,9.5px)}}
+.service-status{display:inline-flex;align-items:center;min-height:2.5rem;margin:1.2rem 0 0;padding:.45rem .8rem;border-left:2px solid var(--gold);background:#e8e5dc;color:#536478;font-size:.78rem}
+.action-option{cursor:default}.action-option:hover{border-color:#d8dbdc;transform:none}
 @media(max-width:760px){.global-nav{display:flex;flex-wrap:wrap;gap:.2rem;margin-top:.45rem;padding-top:.4rem}.global-nav a{min-height:2.1rem;padding:.3rem .45rem;font-size:.62rem}}

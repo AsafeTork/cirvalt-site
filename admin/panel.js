@@ -2,6 +2,21 @@
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const state = { station: null, mqtt: null, timer: null, toast: null };
+  let csrfToken = '';
+  const gate = $('#admin-gate');
+  const frame = $('#admin-frame');
+  const loginFeedback = $('#login-feedback');
+  function showLogin(message, tone = 'neutral') {
+    gate.hidden = false; frame.hidden = true; $('#admin-logout').hidden = true;
+    loginFeedback.textContent = message;
+    loginFeedback.classList.toggle('error', tone === 'error');
+    loginFeedback.classList.toggle('unavailable', tone === 'unavailable');
+    if (state.timer) clearInterval(state.timer);
+    state.timer = null;
+  }
+  function showPanel() {
+    gate.hidden = true; frame.hidden = false; $('#admin-logout').hidden = false;
+  }
   const setText = (selector, value) => { const node = $(selector); if (node) node.textContent = value; };
   const statusLed = (selector, kind) => { const node = $(selector); if (node) node.className = `led ${kind || ''}`; };
   const fmtTime = (value) => {
@@ -10,8 +25,14 @@
     return Number.isNaN(date.valueOf()) ? `Última atualização: ${value}` : `Última atualização: ${date.toLocaleString('pt-BR')}`;
   };
   async function api(path, options = {}) {
-    const response = await fetch(path, {cache:'no-store', ...options, headers:{'Content-Type':'application/json', ...(options.headers || {})}});
+    const method = (options.method || 'GET').toUpperCase();
+    const headers = {'Content-Type':'application/json', ...(options.headers || {})};
+    if (!['GET','HEAD','OPTIONS'].includes(method) && csrfToken) headers['X-CSRF-Token'] = csrfToken;
+    const response = await fetch(path, {cache:'no-store', ...options, headers});
     const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
+    if (response.status === 401 && path.startsWith('/v1/admin/') && path !== '/v1/admin/login') {
+      showLogin('Sessão expirada. Entre novamente.');
+    }
     if (!response.ok) throw new Error(data.detail || data.error || `HTTP ${response.status}`);
     return data;
   }
@@ -23,6 +44,80 @@
     clearTimeout(state.toast);
     state.toast = setTimeout(() => { node.hidden = true; }, 3400);
   }
+  async function bootstrapAdmin() {
+    try {
+      const csrf = await fetch('/v1/csrf', {cache:'no-store'});
+      if (!csrf.ok) throw new Error('Plataforma indisponível neste endereço. Abra o painel pelo servidor local do P01.');
+      csrfToken = (await csrf.json()).csrf_token || '';
+      const session = await fetch('/v1/admin/session', {cache:'no-store'});
+      if (session.ok) {
+        showPanel(); await refreshAll();
+        if (location.hash === '#estacao') await loadMqtt();
+        state.timer = setInterval(refreshStation, 5000); return;
+      }
+      if (session.status === 401) showLogin('Entre com sua conta administrativa.');
+      else throw new Error('Não foi possível verificar o acesso administrativo.');
+      if (session.status === 401) {
+        const status = await fetch('/v1/admin/bootstrap-status', {cache:'no-store'});
+        if (status.ok) $('#admin-setup-open').hidden = !(await status.json()).available;
+      }
+    } catch (error) { showLogin(error.message || 'Plataforma indisponível neste endereço.', 'unavailable'); }
+  }
+  $('#admin-setup-open').addEventListener('click', () => {
+    $('#admin-login').hidden = true; $('#admin-setup-open').hidden = true;
+    $('#admin-setup').hidden = false; $('#setup-name').focus();
+  });
+  $('#admin-setup-cancel').addEventListener('click', () => {
+    $('#admin-setup').hidden = true; $('#admin-login').hidden = false;
+    $('#admin-setup-open').hidden = false; $('#admin-email').focus();
+  });
+  $('#admin-setup').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = $('#setup-submit'); const feedback = $('#setup-feedback');
+    if ($('#setup-password').value !== $('#setup-password-confirm').value) {
+      feedback.textContent = 'As senhas não coincidem.'; feedback.classList.add('error'); return;
+    }
+    button.disabled = true; button.textContent = 'Configurando…'; feedback.textContent = 'Criando o acesso local…'; feedback.classList.remove('error');
+    try {
+      const form = new FormData(event.currentTarget);
+      await api('/v1/admin/bootstrap', {method:'POST', body:JSON.stringify({
+        display_name:form.get('display_name'), email:form.get('email'),
+        password:form.get('password'), privacy_acknowledged:$('#setup-privacy').checked,
+      })});
+      csrfToken = (await (await fetch('/v1/csrf', {cache:'no-store'})).json()).csrf_token || csrfToken;
+      $('#setup-password').value = ''; $('#setup-password-confirm').value = '';
+      showPanel(); await refreshAll(); state.timer = setInterval(refreshStation, 5000);
+    } catch (error) {
+      const messages = {
+        admin_setup_localhost_only: 'Abra localhost neste notebook para configurar o primeiro administrador.',
+        admin_setup_closed: 'A configuração inicial já foi concluída. Entre com a conta autorizada.',
+        privacy_notice_required: 'Confirme o aviso de privacidade para continuar.',
+        account_unavailable: 'Este e-mail já possui uma conta. Entre pelo login administrativo.',
+      };
+      feedback.textContent = messages[error.message] || `Não foi possível configurar: ${error.message}`; feedback.classList.add('error');
+    } finally { button.disabled = false; button.textContent = 'Criar administrador'; }
+  });
+  $('#admin-login').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = $('#admin-submit'); button.disabled = true; button.textContent = 'Verificando…';
+    loginFeedback.textContent = 'Validando acesso…'; loginFeedback.classList.remove('error');
+    try {
+      const form = new FormData(event.currentTarget);
+      await api('/v1/admin/login', {method:'POST', body:JSON.stringify({email:form.get('email'), password:form.get('password')})});
+      $('#admin-password').value = '';
+      csrfToken = (await (await fetch('/v1/csrf', {cache:'no-store'})).json()).csrf_token || csrfToken;
+      showPanel(); await refreshAll();
+      if (location.hash === '#estacao') await loadMqtt();
+      state.timer = setInterval(refreshStation, 5000);
+    } catch (error) {
+      const message = error.message === 'admin_credentials_invalid' ? 'E-mail, senha ou permissão administrativa inválidos.' : error.message;
+      showLogin(message || 'Não foi possível entrar. Tente novamente.', 'error');
+    } finally { button.disabled = false; button.textContent = 'Entrar no painel'; }
+  });
+  $('#admin-logout').addEventListener('click', async () => {
+    try { await api('/v1/admin/logout', {method:'POST', body:'{}'}); } catch (_) {}
+    showLogin('Sessão encerrada.');
+  });
   function selectTab(name, focus = false) {
     $$('.rail-tab').forEach((tab) => {
       const selected = tab.dataset.tab === name;
@@ -32,7 +127,7 @@
     $$('.view').forEach((view) => { view.hidden = view.dataset.view !== name; });
     history.replaceState(null, '', name === 'station' ? '#estacao' : '#visao');
     if (focus) $(`#panel-${name}`).focus();
-    if (name === 'station') { refreshStation(); loadMqtt(); }
+    if (name === 'station' && !frame.hidden) { refreshStation(); loadMqtt(); }
   }
   $$('.rail-tab').forEach((tab, index, tabs) => {
     tab.addEventListener('click', () => selectTab(tab.dataset.tab));
@@ -216,5 +311,5 @@
   $$('[data-refresh]').forEach((button) => button.addEventListener('click', refreshAll));
   ['door','tray'].forEach((servo) => $(`#servo-${servo}-range`).addEventListener('input', (event) => setText(`#servo-${servo}-value`, `${event.target.value}°`)));
   if (location.hash === '#estacao') selectTab('station'); else selectTab('overview');
-  refreshAll(); state.timer = setInterval(refreshStation, 5000);
+  bootstrapAdmin();
 })();
