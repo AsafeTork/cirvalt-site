@@ -30,6 +30,7 @@ CIRVALT comunica **capacidade coordenada**: quatro capacidades distintas tornam-
 18. **Layouts recorrentes:** cabeçalho, navegação, rodapé e demais estruturas reaproveitadas usam o mesmo componente e a mesma folha de estilo canônica em todas as páginas. Dimensões, espaçamento, ordem, tipografia e estados interativos permanecem iguais. Uma variação precisa de motivo funcional documentado e regressão própria.
 19. **Assinatura das páginas P01:** nas páginas do projeto, posicionar `· P01 · PROJETO ACADÊMICO` imediatamente após CIRVALT ONE no canto superior esquerdo. Usar o mesmo texto, pontuação e estilo em participação, perfil, privacidade, visualizadores e interfaces da estação; adaptar somente o contraste necessário ao fundo. O selo aparece uma única vez por página e não se repete em títulos, conteúdo ou rodapé. A página institucional da corporação mantém sua própria identidade CIRVALT.
 20. **Ações com consequência:** publicar somente botões e links que levem a uma ação possível e verificável naquele estado. Quando cadastro, ranking ou conexão estiverem indisponíveis, informar o estado e ocultar controles que não possam completar ou tentar uma ação real. Não usar botões decorativos, links para a própria seção nem ações sem resposta.
+21. **Transição entre abas e vistas:** quando uma aba troca o conteúdo visível, acompanhar a mudança com uma transição breve que preserve a continuidade e confirme a seleção. Atualizar o estado semântico e o foco imediatamente; manter movimento curto e discreto, usar apenas propriedades de baixo custo e respeitar `prefers-reduced-motion`. Nunca depender da animação para revelar conteúdo ou comunicar o estado.
 
 ## Padrão de aplicação
 
@@ -40,7 +41,7 @@ CIRVALT comunica **capacidade coordenada**: quatro capacidades distintas tornam-
 
 ## Gate de revisão antes de replicar
 
-Para cada nova tela: (a) declarar tarefa e estado principal; (b) usar tokens, sprite e layouts recorrentes compartilhados; (c) revisar hierarquia, alinhamento, densidade e repetição de texto; (d) confirmar que o selo P01 aparece uma única vez no cabeçalho, em todas as páginas do projeto; (e) percorrer teclado e foco; (f) conferir desktop, tablet e 320–390 px; (g) usar roda, trackpad e toque nos contêineres interativos; (h) confirmar estados/redução de movimento; (i) comparar com este padrão e registrar exceções justificadas. Regressões verificam conteúdo enxuto, ações que funcionam no estado exibido e consistência do shell entre rotas. Uma exceção visual precisa servir ao conteúdo e não criar uma segunda identidade.
+Para cada nova tela: (a) declarar tarefa e estado principal; (b) usar tokens, sprite e layouts recorrentes compartilhados; (c) revisar hierarquia, alinhamento, densidade e repetição de texto; (d) confirmar que o selo P01 aparece uma única vez no cabeçalho, em todas as páginas do projeto; (e) percorrer teclado e foco; (f) conferir desktop, tablet e 320–390 px; (g) usar roda, trackpad e toque nos contêineres interativos; (h) confirmar transições entre abas e respeito à redução de movimento; (i) comparar com este padrão e registrar exceções justificadas. Regressões verificam conteúdo enxuto, ações que funcionam no estado exibido e consistência do shell entre rotas. Uma exceção visual precisa servir ao conteúdo e não criar uma segunda identidade.
 
 ## Skills que informaram este padrão
 
