@@ -1,9 +1,9 @@
+// CIRVALT-ID: CV-CORP-IMPACT-87dfafc8-2119-461d-be1b-ca8365659182 | DOMAIN: IMPACT | PURPOSE: site/admin/panel.js
 (() => {
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const state = { station: null, mqtt: null, timer: null, toast: null, adminToken: sessionStorage.getItem('cirvalt-admin-token') || '' };
-  const API_ORIGIN = 'https://cirvalt-one-p01.goodlychord5.chatgpt.site';
-  const apiUrl = (path) => new URL(path, API_ORIGIN).toString();
+  const apiUrl = (path) => new URL(path, location.origin).toString();
   let csrfToken = '';
   const gate = $('#admin-gate');
   const frame = $('#admin-frame');
@@ -37,7 +37,7 @@
     const headers = {'Content-Type':'application/json', ...(options.headers || {})};
     if (!['GET','HEAD','OPTIONS'].includes(method) && csrfToken) headers['X-CSRF-Token'] = csrfToken;
     if (state.adminToken) headers.Authorization = `Bearer ${state.adminToken}`;
-    const response = await fetch(apiUrl(path), {cache:'no-store', credentials:'omit', ...options, headers});
+    const response = await fetch(apiUrl(path), {cache:'no-store', credentials:'same-origin', ...options, headers});
     const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
     if (response.status === 401 && path.startsWith('/v1/admin/') && path !== '/v1/admin/login') {
       state.adminToken = ''; sessionStorage.removeItem('cirvalt-admin-token');

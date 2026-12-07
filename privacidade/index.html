@@ -1,3 +1,4 @@
+<!-- CIRVALT-ID: CV-CORP-PASS-1a06e632-5b4a-48ab-9349-e54b1064998a | DOMAIN: PASS | PURPOSE: site/privacidade/index.html -->
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -20,19 +21,19 @@
   </style>
 </head>
 <body>
-  <header class="cv-shell cv-header"><a class="cv-brand" href="../p01/" aria-label="CIRVALT ONE"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"><span class="cv-project-tag">· P01 · PROJETO ACADÊMICO</span></a><a class="cv-header-link" href="../CIRVALT_P01_Visualizador_R47.html">Modelo 3D P01</a></header>
+  <header class="cv-shell cv-header"><a class="cv-brand" href="../p01/" aria-label="CIRVALT ONE"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"><span class="cv-project-tag">· P01 · PROJETO ACADÊMICO</span></a></header>
   <main>
     <p class="kicker">DADOS E PRIVACIDADE</p>
     <h1>Privacidade</h1>
-    <p class="status"><strong>Cadastro de participantes fechado.</strong> Esta publicação não recebe contas nem dados de participantes.</p>
-    <h2>Painel administrativo</h2>
-    <p>O serviço guarda o identificador administrativo como impressão criptográfica e a senha como hash PBKDF2. O login administrativo não aparece no ranking.</p>
-    <h2>Configuração da estação</h2>
-    <p>As credenciais MQTT são cifradas no banco D1. O painel não as revela depois de salvas. Os comandos dependem do heartbeat real do CORE.</p>
-    <h2>Ranking</h2>
-    <p>O ranking permanece vazio até que participantes e eventos validados sejam liberados. Nenhum ponto ou perfil de exemplo é fabricado.</p>
-    <h2>Antes do piloto público</h2>
-    <p>Definir controlador, bases legais, retenção, canal para solicitações de privacidade e procedimento para menores antes de abrir o cadastro.</p>
+    <p class="status"><strong>O cadastro está aberto.</strong> A conta usa e-mail para autenticação, senha protegida por hash e nome público. O e-mail original não é armazenado; um identificador HMAC é usado para localizar a conta no login.</p>
+    <h2>O que fica salvo</h2>
+    <p>Nome público, identificador de conta, preferência de aparecer no ranking, foto de perfil opcional, aceite deste aviso, hash da senha e sessões de acesso. A foto é guardada como dado privado da conta e não aparece no ranking. O ranking só exibe o nome escolhido quando a pessoa habilita essa opção; os pontos só vêm de registros validados.</p>
+    <h2>Controle da conta</h2>
+    <p>Nas configurações da conta, edite nome, foto e preferência de ranking ou altere a senha. A foto pode ser removida a qualquer momento. Também é possível excluir a conta e os dados associados; a exclusão encerra as sessões e remove o perfil e os registros de pontuação associados.</p>
+    <h2>Segurança e armazenamento</h2>
+    <p>Os dados operacionais ficam no banco D1 da Cloudflare. Senhas são derivadas com PBKDF2 e sal individual; sessões usam cookies protegidos. O serviço registra tentativas limitadas de acesso para reduzir abuso. Não envie documentos ou informações sensíveis no nome público.</p>
+    <h2>Estação e pontuação</h2>
+    <p>O código de seis dígitos só pode ser validado quando a estação estiver conectada. Neste momento, o CORE da estação ainda não está conectado à plataforma. O ranking permanece vazio e nenhum ponto é inventado.</p>
   </main>
   <footer class="cv-shell cv-footer"><span>CIRVALT ONE</span><a href="../participar/">Voltar à participação</a></footer>
 </body>
