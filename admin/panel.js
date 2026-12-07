@@ -1,7 +1,9 @@
 (() => {
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
-  const state = { station: null, mqtt: null, timer: null, toast: null };
+  const state = { station: null, mqtt: null, timer: null, toast: null, adminToken: sessionStorage.getItem('cirvalt-admin-token') || '' };
+  const API_ORIGIN = 'https://cirvalt-one-p01.goodlychord5.chatgpt.site';
+  const apiUrl = (path) => new URL(path, API_ORIGIN).toString();
   let csrfToken = '';
   const gate = $('#admin-gate');
   const frame = $('#admin-frame');
@@ -34,12 +36,14 @@
     const method = (options.method || 'GET').toUpperCase();
     const headers = {'Content-Type':'application/json', ...(options.headers || {})};
     if (!['GET','HEAD','OPTIONS'].includes(method) && csrfToken) headers['X-CSRF-Token'] = csrfToken;
-    const response = await fetch(path, {cache:'no-store', ...options, headers});
+    if (state.adminToken) headers.Authorization = `Bearer ${state.adminToken}`;
+    const response = await fetch(apiUrl(path), {cache:'no-store', credentials:'omit', ...options, headers});
     const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
     if (response.status === 401 && path.startsWith('/v1/admin/') && path !== '/v1/admin/login') {
+      state.adminToken = ''; sessionStorage.removeItem('cirvalt-admin-token');
       showLogin('Sessão expirada. Entre novamente.');
     }
-    if (!response.ok) throw new Error(data.detail || data.error || `HTTP ${response.status}`);
+    if (!response.ok) throw Object.assign(new Error(data.detail || data.error || `HTTP ${response.status}`), {status:response.status});
     return data;
   }
   function toast(message, error = false) {
@@ -52,19 +56,20 @@
   }
   async function bootstrapAdmin() {
     try {
-      const csrf = await fetch('/v1/csrf', {cache:'no-store'});
+      const csrf = await fetch(apiUrl('/v1/csrf'), {cache:'no-store'});
       if (!csrf.ok) throw new Error('Painel indisponível: o serviço administrativo não está conectado a esta publicação.');
       csrfToken = (await csrf.json()).csrf_token || '';
-      const session = await fetch('/v1/admin/session', {cache:'no-store'});
-      if (session.ok) {
+      let sessionStatus;
+      try { await api('/v1/admin/session'); sessionStatus = 200; } catch (error) { sessionStatus = error.status || 503; }
+      if (sessionStatus === 200) {
         showPanel(); await refreshAll();
         if (location.hash === '#estacao') await loadMqtt();
         state.timer = setInterval(refreshStation, 5000); return;
       }
-      if (session.status === 401) showLogin('Entre com sua conta administrativa.');
+      if (sessionStatus === 401) showLogin('Entre com sua conta administrativa.');
       else throw new Error('Não foi possível verificar o acesso administrativo.');
-      if (session.status === 401) {
-        const status = await fetch('/v1/admin/bootstrap-status', {cache:'no-store'});
+      if (sessionStatus === 401) {
+        const status = await fetch(apiUrl('/v1/admin/bootstrap-status'), {cache:'no-store'});
         if (status.ok) $('#admin-setup-open').hidden = !(await status.json()).available;
       }
     } catch (error) { showUnavailable(error.message || 'Painel administrativo indisponível nesta publicação.'); }
@@ -90,7 +95,7 @@
         display_name:form.get('display_name'), email:form.get('email'),
         password:form.get('password'), privacy_acknowledged:$('#setup-privacy').checked,
       })});
-      csrfToken = (await (await fetch('/v1/csrf', {cache:'no-store'})).json()).csrf_token || csrfToken;
+      csrfToken = (await (await fetch(apiUrl('/v1/csrf'), {cache:'no-store'})).json()).csrf_token || csrfToken;
       $('#setup-password').value = ''; $('#setup-password-confirm').value = '';
       showPanel(); await refreshAll(); state.timer = setInterval(refreshStation, 5000);
     } catch (error) {
@@ -109,9 +114,10 @@
     loginFeedback.textContent = 'Validando acesso…'; loginFeedback.classList.remove('error');
     try {
       const form = new FormData(event.currentTarget);
-      await api('/v1/admin/login', {method:'POST', body:JSON.stringify({email:form.get('email'), password:form.get('password')})});
+      const login = await api('/v1/admin/login', {method:'POST', body:JSON.stringify({email:form.get('email'), password:form.get('password')})});
+      state.adminToken = login.token || ''; sessionStorage.setItem('cirvalt-admin-token', state.adminToken);
       $('#admin-password').value = '';
-      csrfToken = (await (await fetch('/v1/csrf', {cache:'no-store'})).json()).csrf_token || csrfToken;
+      csrfToken = (await (await fetch(apiUrl('/v1/csrf'), {cache:'no-store'})).json()).csrf_token || csrfToken;
       showPanel(); await refreshAll();
       if (location.hash === '#estacao') await loadMqtt();
       state.timer = setInterval(refreshStation, 5000);
@@ -122,6 +128,7 @@
   });
   $('#admin-logout').addEventListener('click', async () => {
     try { await api('/v1/admin/logout', {method:'POST', body:'{}'}); } catch (_) {}
+    state.adminToken = ''; sessionStorage.removeItem('cirvalt-admin-token');
     showLogin('Sessão encerrada.');
   });
   function selectTab(name, focus = false) {
@@ -235,8 +242,8 @@
       setText('#esp-summary', espOnline ? 'ESP32 conectado' : 'ESP32 sem telemetria');
       setText('#core-service-state', coreOk ? 'CORE ativo' : 'Indisponível');
       $('#core-service-state').className = `badge ${coreOk ? 'connected' : 'unavailable'}`;
-      setText('#core-service-detail', espOnline ? 'Notebook e ESP32 conectados' : 'Notebook ativo; ESP32 sem telemetria');
-      $('#station-last-seen').textContent = `${fmtTime(stationState.telemetry_received_at || data.mqtt?.last_message_at || data.observed_at)} · Busca automática por serviço mDNS.`;
+      setText('#core-service-detail', espOnline ? 'Telemetria recebida do ESP32' : coreOk ? 'CORE conectado; aguardando telemetria do ESP32' : 'Aguardando heartbeat do CORE');
+      $('#station-last-seen').textContent = fmtTime(stationState.telemetry_received_at || data.mqtt?.last_message_at);
       sensorReading({...stationState, mqtt:data.mqtt, process:data.process});
     } catch (_) {
       markConnection('notebook-state', 'offline', 'CORE indisponível');
@@ -244,8 +251,8 @@
       markConnection('mqtt-state', 'offline', 'Sem conexão');
       setText('#core-summary', 'Indisponível'); setText('#esp-summary', 'ESP32 sem estado reportado');
       setText('#core-service-state', 'Indisponível'); $('#core-service-state').className = 'badge unavailable';
-      setText('#core-service-detail', 'CORE não alcançável agora');
-      setText('#station-last-seen', 'CORE indisponível. Confira se o notebook está conectado à rede local.');
+      setText('#core-service-detail', 'Aguardando heartbeat do CORE');
+      setText('#station-last-seen', 'CORE sem sinal recebido pela API.');
       sensorReading({});
     }
   }
@@ -254,18 +261,18 @@
       const data = await api('/v1/admin/mqtt'); state.mqtt = data;
       if (data.configured) {
         $('#mqtt-host').value = data.host || ''; $('#mqtt-port').value = data.port || 8883;
-        $('#mqtt-username').value = data.username || ''; $('#mqtt-tls').checked = data.tls === true;
+        $('#mqtt-username').value = data.username || ''; $('#mqtt-tls').checked = data.tls === true || data.tls === 1;
         $('#mqtt-password').value = '';
         setText('#mqtt-saved-state', `Salvo · ${data.topic_prefix || 'P01'}`);
         $('#mqtt-saved-state').className = 'badge connected'; $('#mqtt-test').disabled = false;
-        setText('#mqtt-feedback', data.password_configured ? 'Perfil salvo no banco local. Senha protegida e não revelada.' : 'Perfil salvo no banco local.');
+        setText('#mqtt-feedback', data.password_configured ? 'Perfil salvo no banco CIRVALT. Senha protegida e não revelada.' : 'Perfil salvo no banco CIRVALT.');
       } else {
         setText('#mqtt-saved-state', 'Não configurado'); $('#mqtt-saved-state').className = 'badge unavailable'; $('#mqtt-test').disabled = true;
         setText('#mqtt-feedback', 'Defina o broker para o CORE iniciar a conexão.');
       }
     } catch (_) {
       setText('#mqtt-saved-state', 'CORE indisponível'); $('#mqtt-saved-state').className = 'badge unavailable'; $('#mqtt-test').disabled = true;
-      setText('#mqtt-feedback', 'Não foi possível ler a configuração do CORE.');
+      setText('#mqtt-feedback', 'Não foi possível ler a configuração MQTT.');
     }
   }
   async function saveMqtt(event) {
@@ -277,14 +284,14 @@
         username:$('#mqtt-username').value, password:$('#mqtt-password').value,
       })});
       $('#mqtt-password').value = ''; await loadMqtt(); await refreshStation();
-      setText('#mqtt-feedback', result.saved ? 'Configuração salva no CORE; reconexão iniciada.' : 'Não foi possível salvar.');
+      setText('#mqtt-feedback', result.saved ? 'Configuração salva. O CORE a receberá quando conectar.' : 'Não foi possível salvar.');
       toast('Configuração MQTT salva.');
     } catch (error) { setText('#mqtt-feedback', `Falha ao salvar: ${error.message}`); toast(`Falha ao salvar: ${error.message}`, true); }
-    finally { button.disabled = false; button.textContent = 'Salvar e conectar'; }
+    finally { button.disabled = false; button.textContent = 'Salvar configuração'; }
   }
   async function testMqtt() {
     const button = $('#mqtt-test'); button.disabled = true; button.textContent = 'Testando…';
-    try { const result = await api('/v1/admin/mqtt/test', {method:'POST', body:'{}'}); setText('#mqtt-feedback', result.ok ? 'Broker respondeu ao CONNECT MQTT.' : `Falha de conexão MQTT (${result.error || 'sem CONNACK'}).`); toast(result.ok ? 'Broker conectado.' : 'Broker não respondeu.', !result.ok); }
+    try { const result = await api('/v1/admin/mqtt/test', {method:'POST', body:'{}'}); setText('#mqtt-feedback', result.accepted ? 'Teste enviado ao CORE; aguardando resposta do broker.' : 'Teste não confirmado pelo CORE.'); toast(result.accepted ? 'Teste enviado ao CORE.' : 'Teste não confirmado.', !result.accepted); }
     catch (error) { setText('#mqtt-feedback', `Falha de teste: ${error.message}`); toast(`Falha de teste: ${error.message}`, true); }
     finally { button.disabled = false; button.textContent = 'Testar broker salvo'; await refreshStation(); }
   }

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/brand/cirvalt-atomic/tokens.css">
   <style>@view-transition{navigation:auto}</style><link rel="stylesheet" href="../assets/brand/cirvalt-atomic/p01-shell.css">
   <link rel="stylesheet" href="panel.css">
-  <script src="panel.js?v=20261206-2" defer></script>
+  <script src="panel.js?v=20261207-1" defer></script>
 </head>
 <body>
   <header class="top"><div class="cv-shell cv-header"><a class="cv-brand" href="../p01/" aria-label="CIRVALT ONE"><img src="../assets/brand/cirvalt-one-azul.svg" alt="CIRVALT ONE"><span class="cv-project-tag">· P01 · PROJETO ACADÊMICO</span></a><div class="header-actions"><span class="local-mark">Painel administrativo</span><button class="logout" id="admin-logout" type="button" hidden>Sair</button></div></div><a class="local-project-link" href="../CIRVALT_P01_Visualizador_R47.html">Modelo P01</a></header>
@@ -26,7 +26,7 @@
     </form>
     <button class="setup-call" id="admin-setup-open" type="button" hidden>Primeiro acesso? Criar administrador</button>
     <form id="admin-setup" class="login-form setup-form" hidden>
-      <div class="setup-heading"><strong>Configurar primeiro acesso</strong><span>Disponível apenas na primeira configuração do servidor.</span></div>
+      <div class="setup-heading"><strong>Configurar primeiro acesso</strong><span>Indisponível nesta publicação.</span></div>
       <label for="setup-name">Nome</label><input id="setup-name" name="display_name" autocomplete="name" required maxlength="50">
       <label for="setup-email">E-mail</label><input id="setup-email" name="email" type="email" autocomplete="email" required maxlength="254">
       <label for="setup-password">Senha</label><input id="setup-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
@@ -47,22 +47,22 @@
     <main class="content">
       <section class="view" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" data-view="overview">
         <div class="intro"><div><h1>Painel de operação</h1></div><p>Estado da plataforma e dados públicos disponíveis neste ambiente.</p></div>
-        <div class="notice" role="note"><span class="dot"></span><div><strong>Acesso local de leitura.</strong> Este backend não possui API administrativa para contas, aprovações ou auditoria.</div></div>
+        <div class="notice" role="note"><span class="dot"></span><div><strong>Estado confirmado pelo serviço.</strong> Comandos da estação só ficam disponíveis após o heartbeat do CORE.</div></div>
         <section class="metrics" aria-label="Resumo do sistema">
-          <article class="metric"><p class="metric-label">Plataforma e banco</p><p class="metric-value metric-status"><span class="dot" id="health-dot"></span><span id="health-value">Verificando</span></p><p class="metric-foot" id="health-detail">API P01</p></article>
+          <article class="metric"><p class="metric-label">Plataforma e banco</p><p class="metric-value metric-status"><span class="dot" id="health-dot"></span><span id="health-value">Verificando</span></p><p class="metric-foot" id="health-detail">API P01 · D1</p></article>
           <article class="metric"><p class="metric-label">Participantes no ranking</p><p class="metric-value" id="ranking-count">—</p><p class="metric-foot">Adesão pública registrada</p></article>
           <article class="metric"><p class="metric-label">CORE / estação</p><p class="metric-value" id="core-summary" style="font-size:22px">Verificando</p><p class="metric-foot" id="esp-summary">ESP32 sem estado reportado</p></article>
         </section>
         <div class="section-grid">
           <section class="panel" aria-labelledby="services-title"><div class="panel-head"><div><h2 id="services-title">Serviços</h2><p>Condição observada agora</p></div><button class="reload" type="button" data-refresh>Atualizar</button></div><div class="panel-body" tabindex="0" aria-label="Lista rolável de serviços">
-            <div class="service-row"><div><p class="service-name">API de participação</p><p class="service-detail">Conta, sessão e ranking</p></div><span class="state" id="api-state"><span class="dot"></span>Verificando</span></div>
-            <div class="service-row"><div><p class="service-name">PostgreSQL</p><p class="service-detail">Conexão validada pela API</p></div><span class="badge" id="db-state">Verificando</span></div>
-            <div class="service-row"><div><p class="service-name">Administração de usuários</p><p class="service-detail">Rotas de gestão não implementadas</p></div><span class="badge unavailable">Indisponível</span></div>
+            <div class="service-row"><div><p class="service-name">API CIRVALT ONE</p><p class="service-detail">Painel, estação e ranking</p></div><span class="state" id="api-state"><span class="dot"></span>Verificando</span></div>
+            <div class="service-row"><div><p class="service-name">Banco D1</p><p class="service-detail">Conexão validada pela API</p></div><span class="badge" id="db-state">Verificando</span></div>
+            <div class="service-row"><div><p class="service-name">Cadastro de participantes</p><p class="service-detail">Fechado até a liberação do piloto</p></div><span class="badge unavailable">Fechado</span></div>
             <div class="service-row"><div><p class="service-name">CORE / estação</p><p class="service-detail" id="core-service-detail">Conferindo notebook e ESP32</p></div><span class="badge unavailable" id="core-service-state">Verificando</span></div>
           </div></section>
           <section class="panel" aria-labelledby="ranking-title"><div class="panel-head"><div><h2 id="ranking-title">Ranking público</h2><p>Somente perfis que aderiram</p></div></div><div class="table-scroll" tabindex="0" aria-label="Tabela rolável do ranking"><table><thead><tr><th>Pos.</th><th>Participante</th><th>Pontos</th></tr></thead><tbody id="ranking-rows"><tr><td colspan="3"><div class="empty"><strong>Carregando ranking</strong><span>Aguardando resposta da plataforma.</span></div></td></tr></tbody></table></div></section>
         </div>
-        <p class="footnote">Dados atualizados sob demanda. Nenhuma ação administrativa é simulada ou enviada.</p>
+        <p class="footnote">Comandos ficam bloqueados sem heartbeat e estado de ciclo confirmado pelo CORE.</p>
       </section>
 
       <section class="view" id="panel-station" role="tabpanel" aria-labelledby="tab-station" tabindex="0" data-view="station" hidden>
@@ -75,7 +75,7 @@
           <div class="strip-item"><span class="strip-symbol mqtt-symbol" aria-hidden="true">MQ</span><div><span class="strip-label">Broker MQTT</span><strong id="mqtt-state" class="strip-state">Não configurado</strong></div><span class="led" id="mqtt-led"></span></div>
           <button class="icon-button refresh-station" type="button" data-refresh aria-label="Atualizar estado da estação" title="Atualizar estado"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m-4-5a8 8 0 0 1 13.7-2L20 7M4 17l1.3 2A8 8 0 0 0 19 17"/></svg></button>
         </div>
-        <p class="station-note" id="station-last-seen" role="status" aria-live="polite">Buscando CORE por mDNS…</p>
+        <p class="station-note" id="station-last-seen" role="status" aria-live="polite">Aguardando o primeiro heartbeat do CORE.</p>
         <div class="station-layout">
           <div class="component-stack">
             <section class="panel component-panel" aria-labelledby="sensors-title"><div class="panel-head"><div><h2 id="sensors-title">Sensores</h2><p id="sensor-refresh-state">Atualização automática · ESP32</p></div></div><div class="panel-body sensor-list" aria-label="Leituras automáticas dos sensores">
@@ -93,15 +93,15 @@
             </div></section>
           </div>
         </div>
-        <section class="panel mqtt-panel" aria-labelledby="mqtt-title"><div class="panel-head"><div><p class="eyebrow">CONFIGURAÇÃO DA ESTAÇÃO</p><h2 id="mqtt-title">MQTT</h2><p>Broker do CORE · salvo localmente</p></div><span class="badge" id="mqtt-saved-state">Não configurado</span></div>
+        <section class="panel mqtt-panel" aria-labelledby="mqtt-title"><div class="panel-head"><div><p class="eyebrow">CONFIGURAÇÃO DA ESTAÇÃO</p><h2 id="mqtt-title">MQTT</h2><p>Configuração global · sincronizada com o CORE</p></div><span class="badge" id="mqtt-saved-state">Não configurado</span></div>
           <details class="mqtt-details"><summary>Configurar broker</summary><form id="mqtt-form" class="mqtt-form">
             <label class="field"><span>Host do broker</span><input id="mqtt-host" name="host" required maxlength="253" placeholder="mqtt.exemplo.net" autocomplete="url"></label>
             <label class="field port-field"><span>Porta</span><input id="mqtt-port" name="port" type="number" min="1" max="65535" step="1" value="8883" required inputmode="numeric"></label>
             <label class="field"><span>Usuário</span><input id="mqtt-username" name="username" maxlength="256" autocomplete="username"></label>
             <label class="field"><span>Senha</span><input id="mqtt-password" name="password" type="password" maxlength="1024" autocomplete="new-password" placeholder="Deixe vazio para manter a atual"><small>Não é exibida depois de salva.</small></label>
             <label class="tls-choice"><input id="mqtt-tls" name="tls" type="checkbox" checked><span>Usar TLS</span></label>
-            <div class="mqtt-actions"><button class="primary-action" type="submit" id="mqtt-save">Salvar e conectar</button><button class="secondary-action" type="button" id="mqtt-test" disabled>Testar broker salvo</button></div>
-            <p class="mqtt-feedback" id="mqtt-feedback" role="status" aria-live="polite">Configuração persiste no banco local do CORE, mesmo sem internet.</p>
+            <div class="mqtt-actions"><button class="primary-action" type="submit" id="mqtt-save">Salvar configuração</button><button class="secondary-action" type="button" id="mqtt-test" disabled>Testar broker salvo</button></div>
+            <p class="mqtt-feedback" id="mqtt-feedback" role="status" aria-live="polite">A senha é cifrada no banco. O CORE recebe a configuração quando conectar.</p>
             <p class="mqtt-topics">Tópicos: <code>cirvalt/v1/one-p01/#</code> · sem alterar os tópicos do firmware.</p>
           </form></details>
         </section>
