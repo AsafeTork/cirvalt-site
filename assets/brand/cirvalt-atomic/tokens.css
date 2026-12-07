@@ -1,5 +1,11 @@
-/* CIRVALT-ID: CV-CORP-IMPACT-53e194c9-1728-41db-9b10-11321259c3a9 | DOMAIN: IMPACT | PURPOSE: site/assets/brand/cirvalt-atomic/tokens.css */
+/*
+ * CIRVALT MODULE
+ * ID: CV-CORP-IMPACT-53e194c9-1728-41db-9b10-11321259c3a9
+ * DOMAIN: IMPACT
+ * PURPOSE: site/assets/brand/cirvalt-atomic/tokens.css
+ */
 /* CIRVALT Atomic Identity v1 — source of truth for shared product tokens. */
+/* CIRVALT MODULE: CV-IMPACT-SECTION-ae98c25b-b7da-4a4b-b018-dcff084fdcb3 | Responsabilidade: site/assets/brand/cirvalt-atomic/tokens.css. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos. */
 :root {
   color-scheme: light;
   --cv-ink: #102746;

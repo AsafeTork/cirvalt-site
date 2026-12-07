@@ -1,4 +1,8 @@
-// CIRVALT-ID: CV-CORP-IMPACT-87dfafc8-2119-461d-be1b-ca8365659182 | DOMAIN: IMPACT | PURPOSE: site/admin/panel.js
+// CIRVALT MODULE
+// ID: CV-CORP-IMPACT-87dfafc8-2119-461d-be1b-ca8365659182
+// DOMAIN: IMPACT
+// PURPOSE: site/admin/panel.js
+// CIRVALT MODULE: CV-IMPACT-SECTION-9a30d56f-bd72-4832-801d-4f7595652a14 | Responsabilidade: site/admin/panel.js. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 (() => {
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];

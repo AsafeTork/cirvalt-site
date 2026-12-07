@@ -1,5 +1,11 @@
-/* CIRVALT-ID: CV-CORP-IMPACT-a38877df-b38d-42b7-a3ef-23e6939f5b67 | DOMAIN: IMPACT | PURPOSE: site/assets/brand/cirvalt-atomic/p01-shell.css */
+/*
+ * CIRVALT MODULE
+ * ID: CV-CORP-IMPACT-a38877df-b38d-42b7-a3ef-23e6939f5b67
+ * DOMAIN: IMPACT
+ * PURPOSE: site/assets/brand/cirvalt-atomic/p01-shell.css
+ */
 /* Shell canônico das páginas de participação P01: manter igual entre rotas. */
+/* CIRVALT MODULE: CV-IMPACT-SECTION-46b8f43c-21c4-433d-b82e-9557bdf5f90c | Responsabilidade: site/assets/brand/cirvalt-atomic/p01-shell.css. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos. */
 .cv-shell {
   width: min(86rem, calc(100% - 2 * clamp(20px, 5vw, 64px)));
   margin-inline: auto;

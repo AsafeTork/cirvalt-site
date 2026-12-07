@@ -1,4 +1,8 @@
-// CIRVALT-ID: CV-CORP-IMPACT-a9087c22-8057-4a9f-b7c1-f14381914c30 | DOMAIN: IMPACT | PURPOSE: site/identidade/servicos/interface.js
+// CIRVALT MODULE
+// ID: CV-CORP-IMPACT-a9087c22-8057-4a9f-b7c1-f14381914c30
+// DOMAIN: IMPACT
+// PURPOSE: site/identidade/servicos/interface.js
+// CIRVALT MODULE: CV-IMPACT-SECTION-e90b32d0-c76e-48bc-9ccd-3bbda4b33f06 | Responsabilidade: site/identidade/servicos/interface.js. Mantenha esta lógica neste módulo e conecte outros domínios por contratos explícitos.
 (()=>{
  const root=document.documentElement;
  const read=(key)=>{try{return localStorage.getItem(key)}catch{return null}};
